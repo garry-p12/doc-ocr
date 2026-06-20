@@ -77,7 +77,7 @@ doc-ocr/
    - **Main file path:** `app.py`
 5. Click **Deploy**.
 
-Streamlit Cloud installs dependencies from `requirements.txt` only. The conda file (`environment.local.yml`) is for local development and is intentionally not named `environment.yml` so Streamlit does not pick it over pip.
+Streamlit Cloud installs dependencies from `requirements.txt` (Python 3.11 via `.python-version`) and system packages from `packages.txt`. The conda file (`environment.local.yml`) is for local development only.
 
 ### Cloud notes
 
