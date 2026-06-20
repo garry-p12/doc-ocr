@@ -20,7 +20,7 @@ No paid APIs. Models download once on first run (~100 MB).
 
 ```bash
 cd doc-ocr
-conda env create -f environment.yml
+conda env create -f environment.local.yml
 conda activate doc-ocr
 ```
 
@@ -47,7 +47,8 @@ Open the URL shown in the terminal (usually `http://localhost:8501`).
 ```
 doc-ocr/
 ├── app.py              # Streamlit UI
-├── environment.yml     # Conda environment
+├── environment.local.yml  # Conda environment (local dev only)
+├── requirements.txt       # Streamlit Cloud / pip dependencies
 ├── data/
 │   └── contact_cards.csv  # Persistent spreadsheet (created on first save)
 ├── src/
@@ -76,7 +77,7 @@ doc-ocr/
    - **Main file path:** `app.py`
 5. Click **Deploy**.
 
-Streamlit Cloud installs dependencies from `requirements.txt` and system packages from `packages.txt`.
+Streamlit Cloud installs dependencies from `requirements.txt` only. The conda file (`environment.local.yml`) is for local development and is intentionally not named `environment.yml` so Streamlit does not pick it over pip.
 
 ### Cloud notes
 
@@ -87,7 +88,7 @@ Streamlit Cloud installs dependencies from `requirements.txt` and system package
 ## Update the environment
 
 ```bash
-conda env update -f environment.yml --prune
+conda env update -f environment.local.yml --prune
 ```
 
 ## Remove the environment
